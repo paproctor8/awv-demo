@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Pre-visit wellness calls</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Pre-visit wellness calls</h1>
+    <span class="tag">Demo, sample patients only</span>
+  </header>
+
+  <p id="gate" class="gate" role="alert" hidden></p>
+
+  <main id="app" class="app" hidden>
+    <nav class="queue" aria-label="Patients">
+      <ul id="rows" class="rows"></ul>
+      <p id="conn" class="conn" role="status"></p>
+    </nav>
+
+    <section id="detail" class="detail" aria-labelledby="pt-name" tabindex="-1" hidden>
+      <div class="pt-head">
+        <div>
+          <h2 id="pt-name"></h2>
+          <dl class="pt-meta">
+            <div><dt>DOB</dt><dd id="pt-dob"></dd></div>
+            <div><dt>Appointment</dt><dd id="pt-appt"></dd></div>
+          </dl>
+        </div>
+        <span id="pt-status" class="chip"></span>
+      </div>
+
+      <div id="flags" class="flags" aria-live="polite"></div>
+
+      <section class="demo" aria-labelledby="role-label">
+        <div class="role">
+          <p id="role-label" class="eyebrow">Play this patient</p>
+          <p id="role-intro" class="role-intro"></p>
+          <ul id="role-facts" class="role-facts"></ul>
+        </div>
+
+        <div id="callbox" class="callbox">
+          <form id="call-form" novalidate>
+            <div class="field">
+              <label for="phone">Your cell number</label>
+              <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national"
+                     placeholder="(205) 555-0100" aria-describedby="consent call-msg">
+            </div>
+            <fieldset id="mode-set" class="seg">
+              <legend>Interview</legend>
+              <div class="seg-opts">
+                <label><input type="radio" name="mode" value="full" checked><span>Full</span></label>
+                <label><input type="radio" name="mode" value="short"><span>Short</span></label>
+              </div>
+            </fieldset>
+            <p id="consent" class="consent"></p>
+            <button id="call-btn" type="submit" class="btn btn-primary">Call my phone</button>
+            <p id="call-msg" class="msg" role="alert"></p>
+          </form>
+
+          <div id="strip" class="strip" hidden>
+            <p id="strip-status" class="strip-status" role="status" aria-live="polite"></p>
+            <p id="timer" class="timer" hidden></p>
+            <div id="bar" class="bar" hidden><span id="bar-fill"></span></div>
+            <p id="saved" class="saved" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="note-wrap" class="note-wrap" aria-labelledby="note-label" hidden>
+        <div class="note-head">
+          <h3 id="note-label">Note</h3>
+          <button id="copy" type="button" class="btn">Copy note</button>
+        </div>
+        <pre id="note" class="note" tabindex="0" aria-labelledby="note-label"></pre>
+      </section>
+
+      <details id="transcript-wrap" class="transcript" hidden>
+        <summary>Transcript</summary>
+        <div id="transcript"></div>
+      </details>
+
+      <p id="foot" class="foot" hidden>
+        <button id="reset" type="button" class="link">Start over</button>
+        <span id="reset-msg" class="msg" role="alert"></span>
+      </p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
