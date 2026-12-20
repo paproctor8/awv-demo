@@ -57,12 +57,12 @@ const API_BASE = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "" : "ht
     var url = new URL(window.location.href);
     var fromLink = url.searchParams.get("code");
     if (fromLink) {
-      try { sessionStorage.setItem("awv_code", fromLink); } catch (e) { /* private mode */ }
+      try { localStorage.setItem("awv_code", fromLink); } catch (e) { /* private mode */ }
       url.searchParams.delete("code");
       history.replaceState(null, "", url.pathname + url.search + url.hash);
       return fromLink;
     }
-    try { return sessionStorage.getItem("awv_code"); } catch (e) { return null; }
+    try { return localStorage.getItem("awv_code"); } catch (e) { return null; }
   }
 
   function remember(key, value) {
