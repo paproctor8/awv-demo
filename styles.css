@@ -130,6 +130,16 @@ button, input { font: inherit; color: inherit; }
   cursor: pointer;
 }
 
+.group {
+  padding: 16px 20px 7px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-3);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
 .row:hover { background: #f7f9fa; }
 .row:focus-visible { outline-offset: -2px; }
 

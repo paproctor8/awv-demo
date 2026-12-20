@@ -20,11 +20,15 @@ const API_BASE = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "" : "ht
   var STATUS_LONG = { not_verified: "Not verified, staff to call", stopped_emergency: "Stopped, emergency" };
   var TIER = { red: "Emergency", yellow: "Same day" };
   var WHO = { agent: "Interviewer", patient: "Patient" };
+  var EXAMPLE_CARD = {
+    intro: "This call already happened, so you can see what the practice gets: any flags at the top, the note, and the transcript.",
+    facts: ["To try a call on your own phone, pick a patient under Patients you can call."]
+  };
 
   var $ = function (id) { return document.getElementById(id); };
   var el = {};
   ["gate", "app", "rows", "conn", "detail", "pt-name", "pt-dob", "pt-appt", "pt-status",
-    "flags", "role-intro", "role-facts", "callbox", "call-form", "phone", "mode-set",
+    "flags", "role-label", "role-intro", "role-facts", "callbox", "call-form", "phone", "mode-set",
     "consent", "call-btn", "call-msg", "strip", "strip-status", "timer", "bar", "bar-fill", "saved",
     "note-wrap", "note", "copy", "transcript-wrap", "transcript", "foot", "reset", "reset-msg"
   ].forEach(function (id) { el[id] = $(id); });
@@ -180,7 +184,14 @@ const API_BASE = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "" : "ht
       var focused = document.activeElement && document.activeElement.dataset
         ? document.activeElement.dataset.row : null;
       el.rows.textContent = "";
+      var group = null;
+      var grouped = rows.some(function (r) { return r.example; });
       rows.forEach(function (r) {
+        var g = r.example ? "example" : "patient";
+        if (grouped && g !== group) {
+          group = g;
+          el.rows.appendChild(node("li", "group", g === "example" ? "Examples, already called" : "Patients you can call"));
+        }
         var li = node("li");
         var b = node("button", "row");
         b.type = "button";
@@ -285,15 +296,16 @@ const API_BASE = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "" : "ht
 
     renderTranscript(c);
 
-    el.foot.hidden = isLive(c) || (c.status === "not_called" && !c.call);
+    el.foot.hidden = !!c.example || isLive(c) || (c.status === "not_called" && !c.call);
     el.detail.hidden = false;
   }
 
   function renderRole(c) {
-    var role = c.role_card || {};
+    var role = c.example ? EXAMPLE_CARD : c.role_card || {};
     var key = JSON.stringify(role);
     if (key === state.roleKey) return;
     state.roleKey = key;
+    setText(el["role-label"], c.example ? "Example call" : "Play this patient");
     setText(el["role-intro"], role.intro || "");
     el["role-facts"].textContent = "";
     (role.facts || []).forEach(function (f) {
@@ -446,7 +458,9 @@ const API_BASE = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "" : "ht
     var ended = !live && call && call.ended_at;
 
     var status = "";
-    if (onCall) {
+    if (c.example) {
+      status = "";
+    } else if (onCall) {
       status = "On the call";
     } else if (live) {
       status = "Calling your phone";
