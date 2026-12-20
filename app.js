@@ -464,6 +464,8 @@ const API_BASE = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "" : "ht
       status = "On the call";
     } else if (live) {
       status = "Calling your phone";
+    } else if (ended && call.blocked) {
+      status = "Your phone company blocked this call as possible spam";
     } else if (ended) {
       status = "Call ended " + clockTime(call.ended_at);
       if (call.started_at) {
