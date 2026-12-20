@@ -7,10 +7,10 @@
   --ink-3: #657181;
   --line: #dde2e8;
   --line-2: #c7ced7;
-  --accent: #17566b;
-  --accent-dark: #0f4252;
-  --accent-tint: #edf4f6;
-  --accent-line: #c9dde3;
+  --accent: #6b46c1;
+  --accent-dark: #553c9a;
+  --accent-tint: #f5f1fc;
+  --accent-line: #ddd3f3;
   --red: #b3261e;
   --red-bg: #fdf1f0;
   --red-line: #efb5b0;
@@ -450,7 +450,7 @@ form:not([hidden]) + .strip { margin-top: 14px; }
 .bar {
   height: 6px;
   margin-top: 6px;
-  background: #d3e2e7;
+  background: #e4dbf7;
   border-radius: 3px;
   overflow: hidden;
 }
