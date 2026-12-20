@@ -601,7 +601,7 @@ const API_BASE = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "" : "ht
 
   state.code = readCode();
   if (!state.code) {
-    showGate("This link is missing its access code.");
+    showGate("Open the demo from the link NovaScribe sent you.");
     return;
   }
 
