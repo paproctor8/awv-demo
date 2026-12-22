@@ -202,7 +202,7 @@ button, input { font: inherit; color: inherit; }
 }
 
 .chip-not_called { color: var(--ink-3); border-color: var(--line-2); font-weight: 500; }
-.chip-no_answer { color: var(--ink-2); background: #eceff2; }
+.chip-no_answer, .chip-ended { color: var(--ink-2); background: #eceff2; }
 .chip-calling { color: var(--blue); background: var(--blue-bg); }
 .chip-in_progress { color: #fff; background: var(--accent); }
 .chip-completed { color: var(--green); background: var(--green-bg); }

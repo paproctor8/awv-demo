@@ -15,9 +15,10 @@ const API_BASE = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "" : "ht
     partial: "Partial",
     not_verified: "Not verified",
     no_answer: "No answer",
+    ended: "Ended",
     stopped_emergency: "Emergency"
   };
-  var STATUS_LONG = { not_verified: "Not verified, staff to call", stopped_emergency: "Stopped, emergency" };
+  var STATUS_LONG = { not_verified: "Not verified, staff to call", ended: "Ended, staff to follow up", stopped_emergency: "Stopped, emergency" };
   var TIER = { red: "Emergency", yellow: "Same day" };
   var WHO = { agent: "Interviewer", patient: "Patient" };
   var EXAMPLE_CARD = {
